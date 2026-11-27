@@ -4,15 +4,15 @@ Konzolová aplikace v C#, která malému e-shopu vystaví fakturu. Z katalogu zb
 
 Semestrální projekt předmětu Informace a systémy (KIN/IS), Ekonomická fakulta TUL, zimní semestr 2026/27. Autor: Daniel Čeřovský.
 
-![Měsíční přehled tržeb a DPH s barevným grafem](images/17-mesicni-prehled.png)
+![Měsíční přehled tržeb a DPH s barevným grafem](https://github.com/dcerovsky/fakturka-is-2026/wiki/images/17-mesicni-prehled.png)
 
 ## Dokumentace
 
 | Část | Obsah |
 |---|---|
-| [1. Popis problému](Popis-problému) | komu program slouží, co umí, výstupy, jak splňuje zadání, omezení |
-| [2. Rozbor řešení](Rozbor-řešení) | třídy a pole, diagram tříd, vývojový diagram vystavení faktury, klíčové algoritmy s ukázkami kódu, ověření |
-| [3. Uživatelská příručka](Uživatelská-příručka) | ovládání krok za krokem, ukázky běžného běhu i zachycení chybných vstupů |
+| [1. Popis problému](https://github.com/dcerovsky/fakturka-is-2026/wiki/Popis-problému) | komu program slouží, co umí, výstupy, jak splňuje zadání, omezení |
+| [2. Rozbor řešení](https://github.com/dcerovsky/fakturka-is-2026/wiki/Rozbor-řešení) | třídy a pole, diagram tříd, vývojový diagram vystavení faktury, klíčové algoritmy s ukázkami kódu, ověření |
+| [3. Uživatelská příručka](https://github.com/dcerovsky/fakturka-is-2026/wiki/Uživatelská-příručka) | ovládání krok za krokem, ukázky běžného běhu i zachycení chybných vstupů |
 
 ## Rychlé spuštění
 
@@ -30,7 +30,7 @@ Kdo chce program jen vyzkoušet bez zadávání údajů, zvolí v menu **6 Ukáz
 
 ## Výsledná faktura
 
-![HTML faktura v prohlížeči](images/06b-faktura-html.png)
+![HTML faktura v prohlížeči](https://github.com/dcerovsky/fakturka-is-2026/wiki/images/06b-faktura-html.png)
 
 ## Postup práce
 
