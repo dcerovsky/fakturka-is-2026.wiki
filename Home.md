@@ -4,7 +4,7 @@ Konzolová aplikace v C#, která malému e-shopu vystaví fakturu. Z katalogu zb
 
 Semestrální projekt předmětu Informace a systémy (KIN/IS), Ekonomická fakulta TUL, zimní semestr 2026/27. Autor: Daniel Čeřovský.
 
-![Měsíční přehled tržeb a DPH s barevným grafem](https://github.com/dcerovsky/fakturka-is-2026/wiki/images/17-mesicni-prehled.png)
+![Měsíční přehled tržeb a DPH s barevným grafem](https://raw.githubusercontent.com/wiki/dcerovsky/fakturka-is-2026/images/17-mesicni-prehled.png)
 
 ## Dokumentace
 
@@ -30,7 +30,7 @@ Kdo chce program jen vyzkoušet bez zadávání údajů, zvolí v menu **6 Ukáz
 
 ## Výsledná faktura
 
-![HTML faktura v prohlížeči](https://github.com/dcerovsky/fakturka-is-2026/wiki/images/06b-faktura-html.png)
+![HTML faktura v prohlížeči](https://raw.githubusercontent.com/wiki/dcerovsky/fakturka-is-2026/images/06b-faktura-html.png)
 
 ## Postup práce
 
