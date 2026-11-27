@@ -157,41 +157,45 @@ Obsazená jsou vždy jen místa `0` až `Count - 1`. Když se pole naplní, meto
 
 ## Vývojový diagram: vystavení faktury
 
+Celé vystavení faktury. Sestavení položek je samostatná smyčka, ta je rozkreslená v dalším diagramu.
+
 ```mermaid
 flowchart TD
-    A(["Volba 1: Vystavit fakturu"]) --> B{"Jsou vyplněné<br/>údaje dodavatele?"}
-    B -- ne --> B1[/"Hláška: vyplňte údaje dodavatele"/] --> Z(["Návrat do hlavního menu"])
-    B -- ano --> C{"Je v katalogu<br/>nějaké zboží?"}
-    C -- ne --> C1[/"Hláška: přidejte zboží do katalogu"/] --> Z
-    C -- ano --> D{"Je místo v evidenci<br/>a volné číslo v roce?"}
-    D -- ne --> D1[/"Chybová hláška"/] --> Z
-    D -- ano --> E["Číslo faktury = nejvyšší pořadí v roce + 1"]
-    E --> F[/"Odběratel: název, adresa, IČO s kontrolou, DIČ"/]
-    F --> G{"Volba v položkách"}
-    G -- "1 přidat" --> H[/"Produkt podle čísla nebo EAN, počet kusů 1-9 999"/]
-    H --> H1{"Je produkt už<br/>na faktuře?"}
-    H1 -- ano --> H2["Sečíst kusy"] --> G
-    H1 -- ne --> H3{"Má faktura<br/>už 20 položek?"}
-    H3 -- ano --> H4[/"Chyba: faktura je plná"/] --> G
-    H3 -- ne --> H5["Zkopírovat produkt do nové položky"] --> G
-    G -- "2 odebrat" --> I["Odebrat položku, ostatní posunout v poli"] --> G
-    G -- "0 zrušit" --> J{"Potvrdit zrušení?"}
-    J -- ano --> Z
-    J -- ne --> G
-    G -- "3 dokončit" --> K{"Má faktura aspoň<br/>jednu položku?"}
-    K -- ne --> K1[/"Chyba: faktura musí mít položku"/] --> G
-    K -- ano --> L[/"Splatnost 0-90 dnů, Enter = 14"/]
-    L --> M["Rekapitulace DPH, zaokrouhlení, částka slovy"]
-    M --> N[/"Náhled faktury v konzoli"/]
+    A(["Volba 1:<br/>Vystavit fakturu"]) --> B{"Je vyplněný dodavatel,<br/>zboží v katalogu<br/>a volné číslo?"}
+    B -- ne --> B1[/"Hláška, co chybí<br/>a kde to doplnit"/] --> Z(["Návrat do<br/>hlavního menu"])
+    B -- ano --> E["Číslo faktury =<br/>nejvyšší pořadí v roce + 1"]
+    E --> F[/"Odběratel: název, adresa,<br/>IČO s kontrolou, DIČ"/]
+    F --> G[["Sestavení položek"]]
+    G -- zrušeno --> Z
+    G -- dokončeno --> L[/"Splatnost 0-90 dnů,<br/>Enter = 14"/]
+    L --> M["Rekapitulace DPH,<br/>zaokrouhlení, částka slovy"]
+    M --> N[/"Náhled faktury"/]
     N --> O{"Vystavit?"}
     O -- ne --> Z
-    O -- ano --> P["Přidat do evidence a uložit CSV"]
+    O -- ano --> P["Přidat do evidence<br/>a uložit CSV"]
     P --> Q{"Uložení<br/>se povedlo?"}
-    Q -- ne --> Q1["Odebrat fakturu z evidence, chybová hláška"] --> Z
+    Q -- ne --> Q1["Odebrat z evidence,<br/>chybová hláška"] --> Z
     Q -- ano --> R["Uložit HTML fakturu"]
-    R --> S{"Otevřít<br/>v prohlížeči?"}
-    S -- ano --> S1["Otevřít soubor v prohlížeči"] --> Z
-    S -- ne --> Z
+    R --> S[/"Nabídnout otevření<br/>v prohlížeči"/] --> Z
+```
+
+Sestavení položek: podmenu ve smyčce, dokud uživatel fakturu nedokončí nebo nezruší.
+
+```mermaid
+flowchart TD
+    G{"Volba"} -- "1 přidat" --> H[/"Produkt podle čísla<br/>nebo EAN, počet kusů"/]
+    H --> H1{"Je už<br/>na faktuře?"}
+    H1 -- ano --> H2["Sečíst kusy"] --> G
+    H1 -- ne --> H3{"Má faktura<br/>20 položek?"}
+    H3 -- ano --> H4[/"Chyba: plná"/] --> G
+    H3 -- ne --> H5["Přidat kopii<br/>produktu"] --> G
+    G -- "2 odebrat" --> I["Odebrat, ostatní<br/>posunout v poli"] --> G
+    G -- "3 dokončit" --> K{"Aspoň jedna<br/>položka?"}
+    K -- ne --> K1[/"Chyba: prázdná<br/>faktura"/] --> G
+    K -- ano --> D(["Dokončeno"])
+    G -- "0 zrušit" --> J{"Opravdu<br/>zrušit?"}
+    J -- ne --> G
+    J -- ano --> X(["Zrušeno"])
 ```
 
 Faktura je vystavená, až když je bezpečně uložená. Když zápis selže (například soubor je otevřený v jiném programu), evidence se vrátí do původního stavu a číslo faktury se neztratí.
